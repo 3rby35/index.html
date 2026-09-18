@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>I Love You </title>
+
+    <style>
+        body {
+            background: rgb(12, 12, 12);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="heart"></canvas>
+
+<script>
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let i = 0;
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.006)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    let t = i / 70;
+
+    let x = 16 * Math.sin(t) ** 3;
+    let y = 13 * Math.cos(t)
+          - 5 * Math.cos(2 * t)
+          - 2 * Math.cos(3 * t)
+          - Math.cos(4 * t);
+
+    x *= 15;
+    y *= 15;
+
+    x += canvas.width / 2;
+    y = canvas.height / 2 - y;
+
+    ctx.fillStyle = "#ffd6e7";
+    ctx.font = "bold 16px Arial";
+    ctx.textAlign = "center";
+
+   if (i % 4 === 0) {
+    ctx.fillText("I love you", x, y);
+}
+
+    i++;
+
+    if (i < 1000) {
+        requestAnimationFrame(draw);
+    }
+}
+
+draw();
+</script>
+
+</body>
+</html>
